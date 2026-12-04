@@ -1,11 +1,11 @@
 function Navbar() {
-
+  //js
   return (
-    <>
-       <p>Navbar</p>
-       <br/>
-    </>
-  )
+    <nav>
+      <h2>Phone Store</h2>
+    </nav>
+    //html+js{}
+  );
 }
 
-export default Navbar
+export default Navbar;
