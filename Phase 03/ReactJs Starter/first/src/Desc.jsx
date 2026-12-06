@@ -1,15 +1,12 @@
-import React from 'react'
-
-const Desc = ({clicker,children}) => {
-    if(true){
-        clicker();
-    }
+const Desc = ({ onAction, children }) => {
   return (
-    <>
-    {children}
-    <div>Desc</div>
-    </>
-  )
-}
+    <div className="product-desc-footer">
+      {children}
+      <button type="button" className="btn btn-primary" onClick={onAction}>
+        Proceed to Order Form
+      </button>
+    </div>
+  );
+};
 
-export default Desc
+export default Desc;

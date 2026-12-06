@@ -1,37 +1,64 @@
-// useState Examples - Simple Counter & Toggle
- 
 import { useState } from "react";
 
 function UseStateExample() {
-    // Example 1: Counter
-    const [count, setCount] = useState(0);
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
 
-    // Example 2: Toggle visibility
-    const [isVisible, setIsVisible] = useState(true);
-
-    return (
-        <div style={{padding: "1rem", border: "2px solid blue", margin:"1rem"}}>
-            <h2>useState Examples</h2>
-
-            {/* Counter */}
-            <div style={{marginBottom: "1rem"}}>
-                <h3>Counter: {count}</h3>
-                <button onClick={() => setCount(count + 1)}>Increment</button>
-                <button onClick={() => setCount(count - 1)}>Decrement</button>
-                <button onClick={() => setCount(0)}>Reset</button>
-            </div>
-
-            {/* Toggle */}
-            <div>
-                <h3>Toggle Visibility</h3>
-                <button onClick={() => setIsVisible(!isVisible)}>
-                    {isVisible ? "Hide" : "Show"}Text
-                </button>
-                {isVisible && <p>Hello! I am visible right now.</p>}
-            </div>
+  return (
+    <section className="example-section">
+      <div className="section-header">
+        <div>
+          <h2>useState Examples</h2>
+          <p className="muted-text">
+            Manage numeric state and boolean visibility with React hooks.
+          </p>
         </div>
-    );
+        <span className="status-badge">Count: {count}</span>
+      </div>
 
+      <div className="example-block">
+        <h3>Counter</h3>
+        <div className="counter-display">{count}</div>
+        <div className="btn-group">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setCount((prev) => prev + 1)}
+          >
+            Increment
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setCount((prev) => prev - 1)}
+          >
+            Decrement
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => setCount(0)}
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div className="example-block">
+        <h3>Toggle Visibility</h3>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => setIsVisible((prev) => !prev)}
+        >
+          {isVisible ? "Hide Text" : "Show Text"}
+        </button>
+        {isVisible && (
+          <p className="info-banner">Hello! I am visible right now.</p>
+        )}
+      </div>
+    </section>
+  );
 }
 
 export default UseStateExample;
