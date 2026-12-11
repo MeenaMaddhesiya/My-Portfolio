@@ -32,3 +32,29 @@ section h2 {
 section p {
     margin-bottom: 8px;
 }
+
+.project-link {
+    align-items: center;
+    background: transparent;
+    border: 1px solid #0e7490;
+    border-radius: 8px;
+    color: #0e7490;
+    display: inline-flex;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 16px;
+    padding: 9px 16px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.project-link:hover {
+    background: #0e7490;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.project-link:focus-visible {
+    outline: 3px solid rgba(14, 116, 144, 0.3);
+    outline-offset: 3px;
+}

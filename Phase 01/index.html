@@ -397,33 +397,69 @@
             margin-bottom: 12px;
         }
 
-        .table-container {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            width: 100%;
+        .education-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            margin-top: 20px;
         }
 
-        table {
-            background: #e5e9f2;
-            border-radius: 18px;
-            box-shadow: 6px 6px 14px rgba(163, 171, 194, 0.45),
-                -6px -6px 14px rgba(255, 255, 255, 0.75);
-            border-collapse: collapse;
-            margin: 16px 0;
-            min-width: 640px;
-            width: 100%;
+        .education-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0e7490;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(30, 64, 101, 0.06);
+            padding: 20px;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
         }
 
-        th,
-        td {
-            border: 1px solid #d1d7e3;
-            padding: 10px;
-            text-align: left;
+        .education-card:hover {
+            box-shadow: 0 12px 24px rgba(30, 64, 101, 0.12);
+            transform: translateY(-4px);
         }
 
-        th {
-            background-color: #d8deeb;
-            color: #34415a;
+        .education-card h3 {
+            color: #102a56;
+            font-size: 1.05rem;
+            margin: 14px 0 8px;
+        }
+
+        .education-card p {
+            margin: 0;
+        }
+
+        .education-college {
+            color: #52657d;
+        }
+
+        .education-details {
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 14px;
+        }
+
+        .education-score,
+        .education-year {
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            padding: 6px 10px;
+        }
+
+        .education-score {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .education-year {
+            background: #e0f2fe;
+            color: #155e75;
         }
 
         @media (max-width: 600px) {
@@ -446,11 +482,6 @@
 
             .project-grid {
                 grid-template-columns: 1fr;
-            }
-
-            th,
-            td {
-                padding: 8px;
             }
         }
 
@@ -516,15 +547,6 @@
             background: #f8fafc;
             border-color: #cbd5e1;
             box-shadow: none;
-        }
-
-        table {
-            background: #ffffff;
-            box-shadow: none;
-        }
-
-        th {
-            background: #e0f2fe;
         }
 
         @media (max-width: 700px) {
@@ -601,60 +623,50 @@
     </section>
 
     <section id="education">
-    <p class="section-eyebrow">My journey</p>
-    <h2>Education</h2>
-<div class="table-container">
-<table border="1">
-    <thead>
-        <tr>
-            <th>Degree</th>
-            <th>College</th>
-            <th>Score</th>
-            <th>Year</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        <tr>
-            <td>High School (UP Board)</td>
-            <td>Government Girls Inter College Maharajganj</td>
-            <td>79.33%</td>
-            <td>2019</td>
-        </tr>
-
-        <tr>
-            <td>Intermediate (UP Board)</td>
-            <td>G.S.V.S. Inter College Maharajganj</td>
-            <td>80.8%</td>
-            <td>2021</td>
-        </tr>
-
-        <tr>
-            <td>DCA(H.O. : Gomati Nagar, Lucknow-226010)</td>
-            <td>Bhabha Technical Degree College</td>
-            <td>83.33%</td>
-            <td>2023</td>
-        </tr>
-
-        <tr>
-            <td>Diploma In Computer Science And Engineering(BTEUP Lucknow)</td>
-            <td>Mahamaya IT Polytechnic College Maharajganj</td>
-            <td>76.84%</td>
-            <td>2024</td>
-        </tr>
-
-        <tr>
-            <td>B.Tech (Computer Science & Engineering)(AKTU Lucknow)</td>
-            <td>Suyash Institute Of Information Technology Gorakhpur</td>
-            <td>Pursuing(Last Year)</td>
-            <td>Completion Year 2027</td>
-        </tr>
-
-     </tbody>
-    
-
-</table>
-</div>
+        <p class="section-eyebrow">My journey</p>
+        <h2>Education</h2>
+        <div class="education-grid">
+            <article class="education-card">
+                <h3>High School (UP Board)</h3>
+                <p class="education-college">Government Girls Inter College Maharajganj</p>
+                <div class="education-details">
+                    <span class="education-score">79.33%</span>
+                    <span class="education-year">2019</span>
+                </div>
+            </article>
+            <article class="education-card">
+                <h3>Intermediate (UP Board)</h3>
+                <p class="education-college">G.S.V.S. Inter College Maharajganj</p>
+                <div class="education-details">
+                    <span class="education-score">80.8%</span>
+                    <span class="education-year">2021</span>
+                </div>
+            </article>
+            <article class="education-card">
+                <h3>DCA (H.O.: Gomati Nagar, Lucknow-226010)</h3>
+                <p class="education-college">Bhabha Technical Degree College</p>
+                <div class="education-details">
+                    <span class="education-score">83.33%</span>
+                    <span class="education-year">2023</span>
+                </div>
+            </article>
+            <article class="education-card">
+                <h3>Diploma in Computer Science and Engineering</h3>
+                <p class="education-college">Mahamaya IT Polytechnic College Maharajganj (BTEUP Lucknow)</p>
+                <div class="education-details">
+                    <span class="education-score">76.84%</span>
+                    <span class="education-year">2024</span>
+                </div>
+            </article>
+            <article class="education-card">
+                <h3>B.Tech in Computer Science and Engineering</h3>
+                <p class="education-college">Suyash Institute Of Information Technology Gorakhpur (AKTU Lucknow)</p>
+                <div class="education-details">
+                    <span class="education-score">Pursuing · Last Year</span>
+                    <span class="education-year">Expected 2027</span>
+                </div>
+            </article>
+        </div>
     </section>
 
     <section id="skills">
@@ -674,9 +686,17 @@
                 JavaScript
             </li>
             <li class="skill-pill">
+                <img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo">
+                React.js
+            </li>
+            <li class="skill-pill">
                 <img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django logo">
                 <img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo">
                 Django Python
+            </li>
+            <li class="skill-pill">
+                <img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub logo">
+                GitHub
             </li>
         </ul>
     </section>
@@ -704,6 +724,15 @@
                 <h3>Hotel Management System</h3>
                 <p>Window-based project for organizing hotel management tasks.</p>
             </article>
+            <article class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon" aria-hidden="true">💰</div>
+                    <span class="project-label">Live Project</span>
+                </div>
+                <h3>Personal Expense Tracker</h3>
+                <p>A live project for tracking personal expenses.</p>
+                <a class="project-link" href="https://grand-sopapillas-05ce7d.netlify.app//" target="_blank" rel="noopener noreferrer">View Project</a>
+            </article>
         </div>
     </section>
 
@@ -720,7 +749,7 @@
 
     <section>
         <h2>Languages</h2>
-        <p>Comfortable communicating in:Hindi,English</p>
+        <p>Comfortable communicating in: Hindi, English</p>
     </section>
 
     <section id="contact">
@@ -744,6 +773,5 @@
     </section>
 </main>
 <script src="first.js"></script>
-/* Meena */
 </body>
 </html>
